@@ -28,5 +28,12 @@
 	<string>Need microphone access to record audio with the video.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Need photo library access to save recorded videos.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Need local network access to connect to the analysis server.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 </dict>
 </plist>
