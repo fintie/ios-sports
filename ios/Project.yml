@@ -1,0 +1,21 @@
+name: TennisRecorder
+options:
+  bundleIdPrefix: com.fintie
+  deploymentTarget:
+    iOS: 16.0
+targets:
+  TennisRecorder:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Need photo library access to save videos."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Need microphone access for recording."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Need camera access for recording."
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: TennisRecorder
+        UILaunchScreen: {}
