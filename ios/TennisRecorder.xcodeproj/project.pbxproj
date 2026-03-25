@@ -8,12 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		3E8397A67A3A3D7E0E570B8B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D10B795A4F679CA868282B /* ContentView.swift */; };
+		410C921A34764797B02E70AF /* VideoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05D824829FF547928969386E /* VideoPicker.swift */; };
 		6CB29EA64B4D57F2FB00C808 /* CameraRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F0219A5647675ED9E69E55 /* CameraRecorder.swift */; };
 		73FBE2C8C6634EDDFE48F97C /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C4ACA289DE498373B461FD /* App.swift */; };
 		86D9AC6E95289E09E03D79A4 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB04AE9CFDE006C3279FCDC7 /* CameraPreviewView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		05D824829FF547928969386E /* VideoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPicker.swift; sourceTree = "<group>"; };
 		287FA565DCABDD912EE0129D /* TennisRecorder.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TennisRecorder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D8F44731038B9BE3C9B57F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		43D10B795A4F679CA868282B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -39,6 +41,7 @@
 				FB04AE9CFDE006C3279FCDC7 /* CameraPreviewView.swift */,
 				B1F0219A5647675ED9E69E55 /* CameraRecorder.swift */,
 				43D10B795A4F679CA868282B /* ContentView.swift */,
+				05D824829FF547928969386E /* VideoPicker.swift */,
 			);
 			path = TennisRecorderApp;
 			sourceTree = "<group>";
@@ -118,6 +121,7 @@
 				86D9AC6E95289E09E03D79A4 /* CameraPreviewView.swift in Sources */,
 				6CB29EA64B4D57F2FB00C808 /* CameraRecorder.swift in Sources */,
 				3E8397A67A3A3D7E0E570B8B /* ContentView.swift in Sources */,
+				410C921A34764797B02E70AF /* VideoPicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
