@@ -1,10 +1,8 @@
 import SwiftUI
-import AVFoundation
 
 struct ContentView: View {
     @State private var status: String = "Ready"
-    @State private var isRecording = false
-    @State private var videoURL: URL?
+    @StateObject private var recorder = CameraRecorder()
 
     var body: some View {
         VStack(spacing: 16) {
@@ -14,15 +12,19 @@ struct ContentView: View {
                 .font(.body)
                 .foregroundColor(.gray)
 
-            Button(isRecording ? "Stop" : "Record") {
-                // TODO: start/stop recording using AVCaptureMovieFileOutput
-                status = isRecording ? "Stopped" : "Recording..."
-                isRecording.toggle()
+            Button(recorder.isRecording ? "Stop" : "Record") {
+                if recorder.isRecording {
+                    recorder.stopRecording()
+                    status = "Stopped"
+                } else {
+                    recorder.startRecording()
+                    status = "Recording..."
+                }
             }
             .buttonStyle(.borderedProminent)
 
             Button("Upload & Analyze") {
-                guard let url = videoURL else {
+                guard let url = recorder.lastVideoURL else {
                     status = "No video"
                     return
                 }
