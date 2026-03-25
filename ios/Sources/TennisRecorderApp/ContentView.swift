@@ -38,8 +38,8 @@ struct ContentView: View {
             }
             .buttonStyle(.bordered)
 
-            PhotosPicker(selection: $pickerItem, matching: .videos, photoLibrary: .shared()) {
-                Text("Upload from Library")
+            Button("Upload from Library") {
+                showPicker = true
             }
             .buttonStyle(.bordered)
         }
