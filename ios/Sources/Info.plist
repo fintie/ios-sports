@@ -22,5 +22,11 @@
 	<string>1</string>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<key>NSCameraUsageDescription</key>
+	<string>Need camera access to record your tennis swing.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Need microphone access to record audio with the video.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Need photo library access to save recorded videos.</string>
 </dict>
 </plist>
