@@ -79,7 +79,11 @@ struct ContentView: View {
         body.append(try! Data(contentsOf: url))
         body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
 
-        URLSession.shared.uploadTask(with: request, from: body) { data, _, error in
+        let config = URLSessionConfiguration.default
+        config.timeoutIntervalForRequest = 180
+        config.timeoutIntervalForResource = 300
+        let session = URLSession(configuration: config)
+        session.uploadTask(with: request, from: body) { data, _, error in
             DispatchQueue.main.async {
                 if let error = error {
                     status = "Upload failed: \(error.localizedDescription)"
