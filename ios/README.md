@@ -6,4 +6,4 @@ MVP:
 - Show score + tips
 
 Endpoint:
-`http://192.168.0.134:18789/__openclaw__/skills/tennis-motion-analysis/analyze`
+`http://192.168.0.134:9090/analyze`

@@ -35,7 +35,7 @@ struct ContentView: View {
 
     func upload(url: URL) {
         status = "Uploading..."
-        let endpoint = URL(string: "http://192.168.0.134:18789/__openclaw__/skills/tennis-motion-analysis/analyze")!
+        let endpoint = URL(string: "http://192.168.0.134:9090/analyze")!
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
 
