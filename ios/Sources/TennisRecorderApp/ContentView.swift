@@ -37,6 +37,13 @@ struct ContentView: View {
                 upload(url: url)
             }
             .buttonStyle(.bordered)
+
+            if let url = recorder.lastVideoURL {
+                ShareLink(item: url) {
+                    Text("Share/Upload Video")
+                }
+                .buttonStyle(.bordered)
+            }
         }
         .padding()
         .onAppear {
