@@ -40,6 +40,9 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Swing: \(result.swingType.capitalized) • \(result.dominantHand.capitalized)-handed")
                         .font(.headline)
+                    Text("Other swing: \(result.otherSwing)")
+                        .font(.caption)
+                        .foregroundColor(.gray)
                     Text("Overall Score: \(result.overallScore)")
                         .font(.subheadline)
 
