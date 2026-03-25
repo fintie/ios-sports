@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var status: String = "Initializing..."
     @StateObject private var recorder = CameraRecorder()
+    @State private var showPicker: Bool = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -50,9 +51,19 @@ struct ContentView: View {
         .onReceive(recorder.$status) { s in
             if !s.isEmpty { status = s }
         }
+        .sheet(isPresented: $showPicker) {
+            VideoPicker { url in
+                if let url {
+                    status = "Uploading..."
+                    upload(url: url)
+                } else {
+                    status = "Failed to load video"
+                }
+            }
+        }
     }
 
-    func upload(url: URL) {
+    private func upload(url: URL) {
         status = "Uploading..."
         let endpoint = URL(string: "http://192.168.0.134:9090/analyze")!
         var request = URLRequest(url: endpoint)
@@ -65,29 +76,6 @@ struct ContentView: View {
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"file\"; filename=\"swing.mov\"\r\n".data(using: .utf8)!)
         body.append("Content-Type: video/quicktime\r\n\r\n".data(using: .utf8)!)
-        body.append(try! Data(contentsOf: url))
-        body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
-
-        URLSession.shared.uploadTask(with: request, from: body) { data, _, error in
-            DispatchQueue.main.async {
-                if let error = error {
-                    status = "Upload failed: \(error.localizedDescription)"
-                    return
-                }
-                if let data = data, let str = String(data: data, encoding: .utf8) {
-                    status = "Result: \(str)"
-                } else {
-                    status = "No response"
-                }
-            }
-        }.resume()
-    }
-}
-     }
-        }.resume()
-    }
-}
-tent-Type: video/quicktime\r\n\r\n".data(using: .utf8)!)
         body.append(try! Data(contentsOf: url))
         body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
 
