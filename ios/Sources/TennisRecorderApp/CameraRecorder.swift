@@ -7,6 +7,7 @@ final class CameraRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecor
     @Published var status: String = ""
 
     private let session = AVCaptureSession()
+    var captureSession: AVCaptureSession { session }
     private let movieOutput = AVCaptureMovieFileOutput()
     private let sessionQueue = DispatchQueue(label: "camera.session.queue")
     private var configured = false

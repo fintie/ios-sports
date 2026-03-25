@@ -8,6 +8,12 @@ struct ContentView: View {
         VStack(spacing: 16) {
             Text("Tennis Motion Analysis")
                 .font(.title2)
+
+            CameraPreviewView(session: recorder.captureSession)
+                .frame(height: 300)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gray.opacity(0.3)))
+
             Text(status)
                 .font(.body)
                 .foregroundColor(.gray)
