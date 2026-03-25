@@ -38,12 +38,10 @@ struct ContentView: View {
             }
             .buttonStyle(.bordered)
 
-            if let url = recorder.lastVideoURL {
-                ShareLink(item: url) {
-                    Text("Share/Upload Video")
-                }
-                .buttonStyle(.bordered)
+            PhotosPicker(selection: $pickerItem, matching: .videos, photoLibrary: .shared()) {
+                Text("Upload from Library")
             }
+            .buttonStyle(.bordered)
         }
         .padding()
         .onAppear {
@@ -67,6 +65,29 @@ struct ContentView: View {
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"file\"; filename=\"swing.mov\"\r\n".data(using: .utf8)!)
         body.append("Content-Type: video/quicktime\r\n\r\n".data(using: .utf8)!)
+        body.append(try! Data(contentsOf: url))
+        body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
+
+        URLSession.shared.uploadTask(with: request, from: body) { data, _, error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    status = "Upload failed: \(error.localizedDescription)"
+                    return
+                }
+                if let data = data, let str = String(data: data, encoding: .utf8) {
+                    status = "Result: \(str)"
+                } else {
+                    status = "No response"
+                }
+            }
+        }.resume()
+    }
+}
+     }
+        }.resume()
+    }
+}
+tent-Type: video/quicktime\r\n\r\n".data(using: .utf8)!)
         body.append(try! Data(contentsOf: url))
         body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
 
