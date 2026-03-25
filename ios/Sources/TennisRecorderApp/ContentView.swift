@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var status: String = "Ready"
+    @State private var status: String = "Initializing..."
     @StateObject private var recorder = CameraRecorder()
 
     var body: some View {
@@ -33,6 +33,12 @@ struct ContentView: View {
             .buttonStyle(.bordered)
         }
         .padding()
+        .onAppear {
+            recorder.requestPermissionsAndConfigure()
+        }
+        .onReceive(recorder.$status) { s in
+            if !s.isEmpty { status = s }
+        }
     }
 
     func upload(url: URL) {
